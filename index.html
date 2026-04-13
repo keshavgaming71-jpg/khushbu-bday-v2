@@ -1,0 +1,196 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Mam 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink: #D4537E;
+      --pink-light: #fce8f0;
+      --pink-bg: #fde8f0;
+      --text: #1a1a1a;
+      --muted: #7a4a5a;
+      --border: rgba(212, 83, 126, 0.15);
+      --card: #ffffff;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--pink-bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .site { width: 100%; max-width: 620px; }
+
+    .page { display: none; animation: fadein 0.4s ease; }
+    .page.active { display: block; }
+    @keyframes fadein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* PAGE 1 */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .hero .hi { font-size: 16px; color: var(--muted); margin-bottom: 1.5rem; }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px; line-height: 1.5;
+      color: var(--text); margin-bottom: 1rem;
+      max-width: 400px; margin-left: auto; margin-right: auto;
+    }
+    .hero p { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 2.5rem; }
+    .btn-main {
+      display: inline-block; padding: 12px 32px;
+      background: var(--pink); color: #fff;
+      border: none; border-radius: 24px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-main:hover { opacity: 0.88; transform: scale(1.02); }
+
+    /* PAGE 2 */
+    .p2-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+    }
+    .p2-intro {
+      font-size: 15px; color: var(--muted); line-height: 1.9;
+      padding-bottom: 1.8rem; margin-bottom: 1.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .p2-intro strong { color: var(--text); font-weight: 500; }
+    .lines { display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 2.5rem; }
+    .line-item { display: flex; gap: 12px; align-items: flex-start; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); margin-top: 9px; flex-shrink: 0; }
+    .line-text { font-size: 15px; color: var(--muted); line-height: 1.75; }
+    .line-text b { color: var(--text); font-weight: 500; }
+    .btn-outline {
+      display: inline-block; padding: 10px 28px;
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 24px; font-size: 15px;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--pink); color: var(--pink); background: var(--pink-light); }
+
+    /* PAGE 3 */
+    .wish-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .emoji-row { font-size: 30px; margin-bottom: 1.2rem; letter-spacing: 6px; }
+    .wish-card h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px; color: var(--pink); margin-bottom: 1.8rem;
+    }
+    .wish-card p {
+      font-size: 15px; color: var(--muted); line-height: 1.9;
+      margin-bottom: 0.8rem;
+      max-width: 400px; margin-left: auto; margin-right: auto;
+    }
+    .sorry-box {
+      margin: 1.8rem auto 0; max-width: 400px;
+      background: var(--pink-light); border-radius: 14px;
+      padding: 1.1rem 1.4rem;
+      font-size: 14px; color: #7a3050; line-height: 1.8; text-align: left;
+    }
+    .sig {
+      margin-top: 2.5rem; padding-top: 1.8rem;
+      border-top: 1px solid var(--border);
+      font-size: 14px; color: var(--muted);
+    }
+    .sig .name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px; color: var(--text); margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+
+    <!-- Page 1 -->
+    <div class="page active" id="p0">
+      <div class="hero">
+        <div class="hi">Hie Mam 👋</div>
+        <h1>You don't deserve a normal birthday wish — you deserve something better.</h1>
+        <p>So I just wanna say some things to you.</p>
+        <button class="btn-main" onclick="showPage(1)">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page" id="p1">
+      <div class="p2-card">
+        <p class="p2-intro">
+          Sach bolun toh — <strong>tera hona meri life mein genuinely matter karta hai.</strong><br>
+          Yeh prove karne ke liye nahi keh raha, bas feel hota hai toh keh diya.
+        </p>
+        <div class="lines">
+          <div class="line-item">
+            <div class="dot"></div>
+            <div class="line-text">Jab mood kharab hota hai, tere saath baat karke <b>better feel hota hai</b> — pata nahi kyun, hota hai bas.</div>
+          </div>
+          <div class="line-item">
+            <div class="dot"></div>
+            <div class="line-text">Tu <b>bina pooche samajh leti hai</b> — yeh quality sab mein nahi hoti.</div>
+          </div>
+          <div class="line-item">
+            <div class="dot"></div>
+            <div class="line-text">Teri <b>hassi genuine hai</b> — forced nahi, aur wahi cheez hai jo room ka mood badal deti hai.</div>
+          </div>
+          <div class="line-item">
+            <div class="dot"></div>
+            <div class="line-text">Aur honestly — <b>tere saath time waste nahi lagta</b>, chahe kuch khas na bhi ho raha ho.</div>
+          </div>
+        </div>
+        <button class="btn-outline" onclick="showPage(2)">Next →</button>
+      </div>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="page" id="p2">
+      <div class="wish-card">
+        <div class="emoji-row">🎂 🎉 🌸</div>
+        <h2>Happy Birthday Mam!</h2>
+        <p>May God bless you with good health and happiness always.</p>
+        <p>I hope all your dreams come true — every single one of them.</p>
+        <p>And I truly hope our friendship never ends. Ever.</p>
+        <div class="sorry-box">
+          I'm sorry if I've ever hurt your feelings or said something wrong. I really am. I hope you'll forgive me. 🙏
+        </div>
+        <div class="sig">
+          <div>— yours truly,</div>
+          <div class="name">Keshav &nbsp;🩹❤️</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function showPage(i) {
+      document.querySelectorAll('.page').forEach((p, j) => p.classList.toggle('active', i === j));
+    }
+  </script>
+</body>
+</html>
